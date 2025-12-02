@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DualCrypt Certificate Authority (CA)
 
-## Getting Started
+공개키 기반 전자인증서 발급 및 검증 시스템
 
-First, run the development server:
+## 프로젝트 소개
+
+DualCrypt CA는 공개키 암호화 기술을 기반으로 한 전자인증서 발급 및 검증 서비스입니다. 안전한 디지털 신원 확인을 위해 최신 암호화 알고리즘을 적용하고 있습니다.
+
+## 주요 기능
+
+- 🔐 **전자인증서 발급**: 공개키를 업로드하여 CA가 서명한 인증서 발급
+- ✅ **인증서 검증**: 발급된 인증서의 유효성 검증
+- 📋 **CA 루트 인증서 정보 조회**: CA의 루트 인증서 정보 확인
+- 📥 **인증서 다운로드**: 발급된 인증서 및 CA 공개키 다운로드
+
+## 기술 스택
+
+- **Frontend**: Next.js 16, React 19, TypeScript
+- **Styling**: Tailwind CSS 4
+- **암호화**: Node.js Crypto (SHA-256, RSA)
+
+## 시작하기
+
+### 설치
+
+```bash
+npm install
+```
+
+### 개발 서버 실행
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+브라우저에서 [http://localhost:3000](http://localhost:3000)을 열어 확인하세요.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 빌드
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## 보안 정책
 
-To learn more about Next.js, take a look at the following resources:
+- 모든 인증서는 SHA-256 해시 알고리즘으로 보호됩니다
+- CA 개인키는 `/ca/` 디렉토리에 보관되며 Git에서 제외됩니다
+- 24시간 365일 무중단 서비스
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 라이선스
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+© 2025 DualCrypt Certificate Authority. All rights reserved.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
